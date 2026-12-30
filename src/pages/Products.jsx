@@ -72,6 +72,17 @@ export default function Products() {
       </section>
 
       <section className="section">
+        <div className="container narrow">
+          <Reveal className="feature-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1716191299980-a6e8827ba10b?fm=jpg&q=70&w=1400&auto=format&fit=crop"
+              alt="Industrial robotic arm on a manufacturing line"
+              loading="lazy"
+              className="feature-image"
+            />
+          </Reveal>
+        </div>
+
         <div className="container">
           {sections.map((s, i) => (
             <LetteredSection key={s.letter} delay={i * 80} {...s} />

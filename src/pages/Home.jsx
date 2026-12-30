@@ -115,6 +115,15 @@ export default function Home() {
               <strong>Our Promise:</strong> Making Engineering Smarter, Faster and More Efficient.
             </p>
           </Reveal>
+
+          <Reveal delay={300} className="feature-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1747999918007-e3442cabb23a?fm=jpg&q=70&w=1400&auto=format&fit=crop"
+              alt="Engineer working across CAD and analysis software on multiple monitors"
+              loading="lazy"
+              className="feature-image"
+            />
+          </Reveal>
         </div>
       </section>
 

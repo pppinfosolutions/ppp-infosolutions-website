@@ -127,6 +127,15 @@ export default function Simulation() {
             At PPP INFOSOLUTIONS, we provide comprehensive simulation solutions that help industries
             improve product reliability, manufacturing quality and operational efficiency.
           </Reveal>
+
+          <Reveal delay={80} className="feature-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1763568258458-ef825ca23fdd?fm=jpg&q=70&w=1400&auto=format&fit=crop"
+              alt="Engineer reviewing simulation and analysis data on screen"
+              loading="lazy"
+              className="feature-image"
+            />
+          </Reveal>
         </div>
 
         <div className="container">
