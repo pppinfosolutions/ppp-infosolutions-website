@@ -2,10 +2,13 @@ import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
 import './Inner.css'
 
-const values = [
-  { title: 'Simulate first', text: 'We believe problems are cheapest to fix on screen, not on the shop floor.' },
-  { title: 'Stay hands-on', text: 'Our engineers work alongside your team through the project, not just at handoff.' },
-  { title: 'Keep it practical', text: 'Every recommendation is built to be manufacturable, not just theoretically correct.' },
+const mission = [
+  'To deliver innovative and reliable engineering solutions to industries.',
+  'To help customers improve product performance and manufacturing efficiency.',
+  'To accelerate product development through digital engineering.',
+  'To reduce physical prototyping, development time and engineering costs.',
+  'To build long-term customer relationships through technical expertise and customer-focused services.',
+  'To promote the adoption of simulation-driven product development.',
 ]
 
 export default function About() {
@@ -13,38 +16,53 @@ export default function About() {
     <>
       <PageHero
         eyebrow="ABOUT US"
-        title="Engineers first, software vendors second."
-        sub="PPP Infosolutions works at the intersection of casting, simulation and CAD/CAE engineering — helping manufacturers validate designs before they commit to tooling."
+        title="An engineering technology and services company."
+        sub="PPP INFOSOLUTIONS is focused on helping industries improve their product development and manufacturing capabilities."
       />
 
       <section className="section">
         <div className="container narrow">
           <Reveal as="p" className="lead-text">
-            PPP Infosolutions was built around a simple idea: the earlier you can see a problem in
-            simulation, the cheaper it is to fix. We bring together casting simulation, CAE
-            simulation software and direct engineering services so manufacturers don't have to
-            juggle separate vendors for tools that should work together.
+            We specialize in providing integrated CAD, CAM, CAE and PLM solutions, along with
+            advanced engineering simulation services.
           </Reveal>
-          <Reveal as="p" className="body-text" delay={100}>
-            Our team works with foundries, component manufacturers and design teams who need
-            confidence in a part before it goes to tooling — whether that means running an
-            AnyCasting shrinkage study, setting up a structural or thermal simulation, or
-            providing hands-on CAD/CAE support for a project that's short on internal bandwidth.
+          <Reveal as="p" className="body-text" delay={80}>
+            Our approach combines engineering knowledge, technological expertise and industry
+            understanding to help customers solve complex engineering challenges. We aim to become
+            a trusted engineering technology partner for organizations across automotive,
+            aerospace, industrial machinery, heavy engineering, electronics, energy, transportation
+            and manufacturing sectors.
+          </Reveal>
+          <Reveal as="p" className="body-text" delay={160}>
+            Our focus is not just on providing software solutions but also on helping customers
+            achieve measurable engineering and business outcomes.
           </Reveal>
         </div>
       </section>
 
       <section className="section alt-bg">
+        <div className="container narrow">
+          <Reveal className="section-head">
+            <div className="eyebrow-line"><span className="stroke"></span><span>VISION</span></div>
+            <h2>To become a trusted and recognized engineering technology partner.</h2>
+          </Reveal>
+          <Reveal as="p" className="body-text">
+            Enabling industries to achieve excellence through innovation, digital engineering and
+            advanced simulation technologies.
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <Reveal className="section-head">
-            <div className="eyebrow-line"><span className="stroke"></span><span>HOW WE WORK</span></div>
-            <h2>What guides every project.</h2>
+            <div className="eyebrow-line"><span className="stroke"></span><span>MISSION</span></div>
+            <h2>What we're working toward, every project.</h2>
           </Reveal>
           <div className="values-grid">
-            {values.map((v, i) => (
-              <Reveal key={v.title} delay={i * 100} className="value-card">
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
+            {mission.map((text, i) => (
+              <Reveal key={text} delay={i * 70} className="value-card">
+                <p>{text}</p>
               </Reveal>
             ))}
           </div>

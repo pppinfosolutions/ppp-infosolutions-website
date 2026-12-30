@@ -18,6 +18,8 @@ export default function Footer() {
           <Link to="/about">About Us</Link>
           <Link to="/products">Products</Link>
           <Link to="/services">Services</Link>
+          <Link to="/simulation">Simulation</Link>
+          <Link to="/why-choose-us">Why Choose Us</Link>
           <Link to="/contact">Contact Us</Link>
         </div>
 
@@ -31,11 +33,8 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <span>© {year} PPP Infosolutions. All rights reserved.</span>
-          <span className="footer-tag">Casting Simulation · CAE Software · CAD/CAE Services</span>
-        </div>
-        <div className="container footer-credit">
-          <span>
-            © Copyrights by{' '}
+          <span className="footer-credit">
+            Designed &amp; Maintained by{' '}
             <a href="https://a2zcloudstack.com/" target="_blank" rel="noopener noreferrer">
               A2Z Cloud Stack
             </a>

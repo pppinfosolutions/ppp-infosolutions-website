@@ -6,20 +6,31 @@ import './Home.css'
 
 const pillars = [
   {
-    tag: 'AnyCasting',
-    title: 'Casting Simulation',
-    text: 'Predict shrinkage, porosity and mould-filling behaviour before metal ever gets poured — cut defects and rework at the source.',
+    tag: 'CAD / CAM / CAE / PLM',
+    title: 'Products',
+    text: 'A complete portfolio of engineering software to support product design, manufacturing, analysis and lifecycle management.',
   },
   {
-    tag: 'CAE',
-    title: 'Simulation Software',
-    text: 'Structural, thermal and flow simulation tools that shorten validation cycles and give your design team confidence early.',
+    tag: 'FEA · CFD · EMAG',
+    title: 'Simulation',
+    text: 'Predict, validate and optimize product performance virtually — across structural, fluid, electromagnetic, forming, casting and forging simulation.',
   },
   {
-    tag: 'CAD/CAE',
+    tag: 'CAD & CAE',
     title: 'Engineering Services',
-    text: 'Hands-on modelling, analysis and simulation support delivered by engineers who work inside your project, not around it.',
+    text: 'Hands-on modelling, analysis and consulting support delivered by engineers who work inside your project, not around it.',
   },
+]
+
+const expertise = [
+  'Computer-Aided Design (CAD)',
+  'Computer-Aided Manufacturing (CAM)',
+  'Computer-Aided Engineering (CAE)',
+  'Product Lifecycle Management (PLM)',
+  'Structural Analysis (FEA)',
+  'Computational Fluid Dynamics (CFD)',
+  'Electromagnetic Simulation (EMAG)',
+  'Forming, Casting & Forging Simulation',
 ]
 
 const stats = [
@@ -70,6 +81,41 @@ export default function Home() {
         </div>
 
         <div className="hero-fade" aria-hidden="true"></div>
+      </section>
+
+      <section className="section welcome-section">
+        <div className="container narrow">
+          <Reveal className="eyebrow-line">
+            <span className="stroke"></span>
+            <span>WELCOME TO PPP INFOSOLUTIONS</span>
+          </Reveal>
+          <Reveal as="h2" delay={60} className="welcome-title">
+            Engineering Innovation. Digital Transformation. Business Excellence.
+          </Reveal>
+          <Reveal as="p" delay={120} className="lead-text">
+            At PPP INFOSOLUTIONS, we empower industries to transform their engineering processes
+            through advanced digital engineering, product design, manufacturing and simulation
+            technologies.
+          </Reveal>
+          <Reveal as="p" delay={180} className="body-text">
+            We help organizations accelerate product development, improve product quality, reduce
+            engineering costs and make better design decisions through innovative CAD, CAM, CAE,
+            PLM and engineering simulation solutions — to support businesses throughout their
+            engineering lifecycle.
+          </Reveal>
+
+          <Reveal delay={240} className="expertise-block">
+            <h3 className="expertise-heading">Our Expertise</h3>
+            <div className="expertise-grid">
+              {expertise.map((item) => (
+                <span className="expertise-item" key={item}>{item}</span>
+              ))}
+            </div>
+            <p className="promise-line">
+              <strong>Our Promise:</strong> Making Engineering Smarter, Faster and More Efficient.
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       <section className="section stats-section">

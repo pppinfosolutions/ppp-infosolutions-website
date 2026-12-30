@@ -8,6 +8,8 @@ const links = [
   { to: '/about', label: 'About Us' },
   { to: '/products', label: 'Products' },
   { to: '/services', label: 'Services' },
+  { to: '/simulation', label: 'Simulation' },
+  { to: '/why-choose-us', label: 'Why Choose Us' },
 ]
 
 export default function Navbar() {

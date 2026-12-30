@@ -7,7 +7,7 @@ import './Contact.css'
 // ── EmailJS configuration ────────────────────────────────────────────────
 // 1. Create a free account at https://www.emailjs.com
 // 2. Add an Email Service (e.g. Gmail) -> copy the Service ID
-// 3. Create an Email Template with fields: from_name, from_email, phone, subject, message
+// 3. Create an Email Template with fields: from_name, company, from_email, phone, interest, message
 //    -> copy the Template ID
 // 4. Account > General > copy your Public Key
 // Paste all three below. Full steps are in DEPLOYMENT.md.
@@ -15,7 +15,23 @@ const SERVICE_ID = 'YOUR_SERVICE_ID'
 const TEMPLATE_ID = 'YOUR_TEMPLATE_ID'
 const PUBLIC_KEY = 'YOUR_PUBLIC_KEY'
 
-const initialForm = { name: '', email: '', phone: '', subject: '', message: '' }
+const initialForm = {
+  name: '',
+  company: '',
+  email: '',
+  phone: '',
+  interest: '',
+  message: '',
+}
+
+const interestOptions = [
+  'CAD Design & Drafting',
+  'CAM / Manufacturing',
+  'CAE / Simulation',
+  'PLM Solutions',
+  'Engineering Consulting',
+  'Other',
+]
 
 export default function Contact() {
   const [form, setForm] = useState(initialForm)
@@ -40,9 +56,10 @@ export default function Contact() {
         TEMPLATE_ID,
         {
           from_name: form.name,
+          company: form.company,
           from_email: form.email,
           phone: form.phone,
-          subject: form.subject,
+          interest: form.interest,
           message: form.message,
         },
         { publicKey: PUBLIC_KEY }
@@ -59,62 +76,79 @@ export default function Contact() {
     <>
       <PageHero
         eyebrow="CONTACT US"
-        title="Tell us what you're working on."
+        title="Have an engineering challenge? Let's solve it together."
         sub="Fill in the details below and it will land straight in our inbox — we'll get back to you shortly."
       />
 
       <section className="section">
         <div className="container contact-grid">
           <Reveal className="contact-info">
-            <h2>Get in touch</h2>
-            <p className="body-text">
-              Whether it's a casting simulation study, a CAE analysis, or ongoing CAD/CAE support —
-              share a few details and the right person on our team will follow up.
-            </p>
+            <h2>PPP INFOSOLUTIONS</h2>
+            <p className="body-text contact-subtitle">Engineering Technology &amp; Simulation Solutions</p>
 
             <div className="info-block">
               <span className="info-label">Email</span>
-              <a href="mailto:info@pppinfosolutions.com">info@pppinfosolutions.com</a>
+              <span>[Add official email address]</span>
             </div>
             <div className="info-block">
               <span className="info-label">Phone</span>
-              <a href="tel:+910000000000">+91 00000 00000</a>
+              <span>[Add contact number]</span>
             </div>
             <div className="info-block">
-              <span className="info-label">Location</span>
-              <span>India</span>
+              <span className="info-label">Address</span>
+              <span>[Add office address]</span>
+            </div>
+            <div className="info-block">
+              <span className="info-label">Website</span>
+              <span>[Add website URL]</span>
+            </div>
+
+            <div className="contact-cta-row">
+              <a href="#contact-form" className="btn btn-outline contact-outline">Request a Demo</a>
+              <a href="#contact-form" className="btn btn-outline contact-outline">Talk to Our Experts</a>
+              <a href="#contact-form" className="btn btn-outline contact-outline">Send an Enquiry</a>
             </div>
           </Reveal>
 
-          <Reveal as="form" delay={100} className="contact-form" onSubmit={handleSubmit}>
+          <Reveal as="form" id="contact-form" delay={100} className="contact-form" onSubmit={handleSubmit}>
             <div className="form-row">
-              <label htmlFor="name">Full name</label>
+              <label htmlFor="name">Full Name</label>
               <input id="name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="Your name" />
             </div>
 
             <div className="form-row-split">
               <div className="form-row">
-                <label htmlFor="email">Email</label>
-                <input id="email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@company.com" />
+                <label htmlFor="company">Company Name</label>
+                <input id="company" name="company" type="text" value={form.company} onChange={handleChange} placeholder="Your company" />
               </div>
               <div className="form-row">
-                <label htmlFor="phone">Phone</label>
-                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="Optional" />
+                <label htmlFor="phone">Contact Number</label>
+                <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="Phone number" />
               </div>
             </div>
 
             <div className="form-row">
-              <label htmlFor="subject">Subject</label>
-              <input id="subject" name="subject" type="text" required value={form.subject} onChange={handleChange} placeholder="What's this about?" />
+              <label htmlFor="email">Business Email</label>
+              <input id="email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="you@company.com" />
             </div>
 
             <div className="form-row">
-              <label htmlFor="message">Message</label>
+              <label htmlFor="interest">Area of Interest</label>
+              <select id="interest" name="interest" required value={form.interest} onChange={handleChange}>
+                <option value="" disabled>Select an area</option>
+                {interestOptions.map((opt) => (
+                  <option key={opt} value={opt}>{opt}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="form-row">
+              <label htmlFor="message">Your Requirements</label>
               <textarea id="message" name="message" rows="5" required value={form.message} onChange={handleChange} placeholder="Tell us a bit about your project..." />
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending…' : 'Send message'}
+              {status === 'sending' ? 'Sending…' : 'Send Enquiry'}
             </button>
 
             {status === 'sent' && (

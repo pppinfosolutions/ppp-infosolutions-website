@@ -74,3 +74,30 @@ input:focus, textarea:focus {
   .form-row-split { grid-template-columns: 1fr; }
   .contact-form { padding: 28px 22px; }
 }
+
+/* ── New content additions (triple CTA, subtitle, select) ─────────── */
+.contact-subtitle {
+  margin-top: -6px;
+  margin-bottom: 18px;
+  color: var(--blue-300);
+  font-size: 14.5px;
+}
+.contact-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.contact-outline {
+  font-size: 13px;
+  padding: 10px 14px;
+}
+.contact-form select {
+  width: 100%;
+  font: inherit;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(10,22,40,0.15);
+  background: var(--white);
+  color: var(--navy-900);
+}

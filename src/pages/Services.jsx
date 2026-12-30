@@ -1,14 +1,55 @@
 import { Link } from 'react-router-dom'
-import Reveal from '../components/Reveal'
 import PageHero from '../components/PageHero'
+import LetteredSection from '../components/LetteredSection'
+import Reveal from '../components/Reveal'
 import './Inner.css'
 
-const services = [
-  { n: '01', title: 'CAD Modelling', text: 'Solid and surface modelling for parts, assemblies and tooling, built to be simulation- and manufacturing-ready.' },
-  { n: '02', title: 'CAE Analysis', text: 'Structural, thermal and flow simulation to validate a design before it reaches physical testing.' },
-  { n: '03', title: 'Casting Simulation Studies', text: 'AnyCasting-driven studies covering mould filling, solidification, shrinkage and porosity risk.' },
-  { n: '04', title: 'Design Validation', text: 'Independent review and simulation-backed validation of designs ahead of tooling commitment.' },
-  { n: '05', title: 'Software Support & Training', text: 'Implementation, onboarding and training for teams adopting simulation tools in-house.' },
+const sections = [
+  {
+    letter: 'A',
+    title: 'CAD – Computer-Aided Design',
+    text: 'We help organizations convert product concepts into detailed engineering designs.',
+    points: [
+      '2D Drafting and Detailing',
+      '3D Part and Assembly Modelling',
+      'Product Design and Development',
+      'Sheet Metal Design',
+      'Surface Modelling',
+      'Reverse Engineering',
+      'Design Modification and Optimization',
+      'Manufacturing Drawings',
+      'Design Documentation',
+    ],
+  },
+  {
+    letter: 'B',
+    title: 'CAE – Computer-Aided Engineering',
+    text: 'We help engineering teams validate product designs virtually before physical manufacturing.',
+    points: [
+      'Structural Analysis',
+      'Linear and Nonlinear Analysis',
+      'Static and Dynamic Analysis',
+      'Thermal Analysis',
+      'Fatigue and Durability Analysis',
+      'Vibration and Modal Analysis',
+      'Fluid Flow Analysis',
+      'Electromagnetic Analysis',
+      'Manufacturing Process Simulation',
+      'Design Optimization',
+    ],
+  },
+  {
+    letter: 'C',
+    title: 'Engineering Consulting & Support',
+    points: [
+      'Engineering Design Consulting',
+      'Simulation Consulting',
+      'Product Development Support',
+      'Design Validation',
+      'Engineering Process Optimization',
+      'Technical Training and Knowledge Transfer',
+    ],
+  },
 ]
 
 export default function Services() {
@@ -16,23 +57,15 @@ export default function Services() {
     <>
       <PageHero
         eyebrow="SERVICES"
-        title="CAD/CAE engineering support, end to end."
-        sub="From first model to final validation, we work as an extension of your engineering team."
+        title="Engineering services that drive innovation."
+        sub="We provide comprehensive engineering services designed to support organizations throughout their product development journey."
       />
 
       <section className="section">
-        <div className="container narrow">
-          <div className="services-list">
-            {services.map((s, i) => (
-              <Reveal as="div" key={s.n} delay={i * 70} className="service-row">
-                <span className="service-num">{s.n}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+        <div className="container">
+          {sections.map((s, i) => (
+            <LetteredSection key={s.letter} delay={i * 80} {...s} />
+          ))}
 
           <Reveal className="inline-cta">
             <p>Tell us what you're working on — we'll scope the right combination of services.</p>
