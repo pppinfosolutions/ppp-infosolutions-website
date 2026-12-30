@@ -13,12 +13,30 @@ const reasons = [
 ]
 
 const industries = [
-  'Automotive & EV',
-  'Aerospace & Defence',
-  'Industrial Machinery',
-  'Electronics & Electrical',
-  'Foundry & Casting',
-  'Railways & Transportation',
+  {
+    name: 'Automotive & EV',
+    img: 'https://images.unsplash.com/photo-1639246473723-5d6946d45878?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
+  {
+    name: 'Aerospace & Defence',
+    img: 'https://images.unsplash.com/photo-1684073891328-a97d7eb6eadd?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
+  {
+    name: 'Industrial Machinery',
+    img: 'https://images.unsplash.com/photo-1684259499227-e9844ab79747?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
+  {
+    name: 'Electronics & Electrical',
+    img: 'https://images.unsplash.com/photo-1524234107056-1c1f48f64ab8?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
+  {
+    name: 'Foundry & Casting',
+    img: 'https://images.unsplash.com/photo-1738162837389-3b02d6dd507b?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
+  {
+    name: 'Railways & Transportation',
+    img: 'https://images.unsplash.com/photo-1638042395171-df4240d8c2ad?fm=jpg&q=70&w=800&auto=format&fit=crop',
+  },
 ]
 
 export default function WhyChooseUs() {
@@ -50,10 +68,12 @@ export default function WhyChooseUs() {
           </Reveal>
 
           <div className="industries-grid">
-            {industries.map((name, i) => (
-              <Reveal key={name} delay={i * 60} className="industry-tile">
-                <span className="industry-icon" aria-hidden="true" />
-                <span className="industry-name">{name}</span>
+            {industries.map((ind, i) => (
+              <Reveal key={ind.name} delay={i * 60} className="industry-tile">
+                <div className="industry-photo-wrap">
+                  <img src={ind.img} alt={ind.name} loading="lazy" className="industry-photo" />
+                </div>
+                <span className="industry-name">{ind.name}</span>
               </Reveal>
             ))}
           </div>
